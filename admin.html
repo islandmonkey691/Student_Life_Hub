@@ -54,30 +54,29 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="https://unpkg.com/@supabase/supabase-js@2"></script>
 <script>
 
 const $=id=>document.getElementById(id);
 function status(el,msg,error=false){el.textContent=msg;el.className='status'+(error?' error':'');el.style.display='block'}
-const SUPABASE_URL = 'https://tahecyfdkpmiuzihcyrq.supabase.co'.trim();
-const SUPABASE_KEY = 'sb_publishable_pYxiLwSdA6MpsBTj0gWLjw_aqHxU-Fq'.trim();
+const SUPABASE_URL = 'https://tahecyfdkpmiuzihcyrq.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_pYxiLwSdA6MpsBTj0gWLjw_aqHxU-Fq';
 const ADMIN_EMAIL='stepmara@comfsm.edu.fm';
 if (!window.supabase || typeof window.supabase.createClient !== 'function') {
   status($('loginStatus'),'The sign-in service could not load. Please refresh the page and try again.',true);
   throw new Error('Supabase browser SDK failed to load');
 }
-let parsedSupabaseUrl;
+if (typeof SUPABASE_URL !== 'string' || !/^https:\/\/tahecyfdkpmiuzihcyrq\.supabase\.co$/.test(SUPABASE_URL)) {
+  status($('loginStatus'),'The Student Life database URL is not configured correctly.',true);
+  throw new Error('Invalid Student Life Supabase URL configuration');
+}
+let studentLifeDb;
 try {
-  parsedSupabaseUrl = new window.URL(SUPABASE_URL);
+  studentLifeDb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 } catch (error) {
-  status($('loginStatus'),'The Supabase project URL is not a valid URL. Please contact the dashboard administrator.',true);
+  status($('loginStatus'),'Could not connect to the configured Student Life database: '+(error.message||error),true);
+  console.error('Student Life Supabase initialization failed', {url:SUPABASE_URL,error});
   throw error;
 }
-if (!['https:', 'http:'].includes(parsedSupabaseUrl.protocol) || !parsedSupabaseUrl.hostname.endsWith('.supabase.co')) {
-  status($('loginStatus'),'The Supabase project URL is not a valid Supabase HTTPS address.',true);
-  throw new Error('Invalid Supabase project URL configuration');
-}
-const studentLifeDb = window.supabase.createClient(parsedSupabaseUrl.toString().replace(/\/$/, ''), SUPABASE_KEY);
 let rows=[],kind='all';
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function fmt(v){if(v===null||v===undefined||v==='')return '—';if(Array.isArray(v))return v.map(x=>typeof x==='object'?JSON.stringify(x):x).join('\n');if(typeof v==='object')return JSON.stringify(v,null,2);return String(v)}
