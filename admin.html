@@ -41,16 +41,14 @@ button,select,input{font:inherit}button{border:0;border-radius:9px;padding:10px 
 <div id="dashStatus" class="status" role="status"></div>
 </section>
 </main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4"></script>
-<script>
+<script type="module">
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.4";
 const $=id=>document.getElementById(id);
 function status(el,msg,error=false){el.textContent=msg;el.className='status'+(error?' error':'');el.style.display='block'}
 const URL='https://tahecyfdkpmiuzihcyrq.supabase.co';
 const KEY='sb_publishable_pYxiLwSdA6MpsBTj0gWLjw_aqHxU-Fq';
 const ADMIN_EMAIL='stepmara@comfsm.edu.fm';
-const supabaseSdk = window['supabase'];
-if(!supabaseSdk || typeof supabaseSdk.createClient !== 'function'){$('loginButton').disabled=true;status($('loginStatus'),'The sign-in library did not load. Refresh the page or check your internet connection.',true);throw new Error('Supabase client library is unavailable');}
-const studentLifeDb = supabaseSdk.createClient(URL,KEY);
+const studentLifeDb = createClient(URL,KEY);
 let rows=[],kind='all';
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function fmt(v){if(v===null||v===undefined||v==='')return '—';if(Array.isArray(v))return v.map(x=>typeof x==='object'?JSON.stringify(x):x).join('\n');if(typeof v==='object')return JSON.stringify(v,null,2);return String(v)}
