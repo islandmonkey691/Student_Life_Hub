@@ -24,7 +24,8 @@ button,select,input{font:inherit}button{border:0;border-radius:9px;padding:10px 
 <main>
 <section id="login" class="login">
 <h2>Administrator Sign In</h2><p>Sign in with your authorized COM-FSM email and password.</p>
-<form id="loginForm"><div class="field"><label for="email">Administrator email</label><input id="email" type="email" value="stepmara@comfsm.edu.fm" autocomplete="username" required></div><div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required></div><button id="loginButton" type="submit">Sign in</button></form>
+<form id="loginForm"><div class="field"><label for="email">Administrator email</label><input id="email" type="email" value="stepmara@comfsm.edu.fm" autocomplete="username" required></div><div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required></div><button id="loginButton" type="submit">Sign in</button> <button id="resetButton" class="secondary" type="button">Set / reset password</button></form>
+<form id="newPasswordForm" style="display:none"><div class="field"><label for="newPassword">New password</label><input id="newPassword" type="password" minlength="8" autocomplete="new-password" required></div><button type="submit">Save new password</button></form>
 <div id="loginStatus" class="status" role="status"></div>
 </section>
 <section id="dashboard">
@@ -56,8 +57,11 @@ const {data,error}=await supabase.from('admin_users').select('user_id').eq('user
 if(error||!data){await supabase.auth.signOut();$('dashboard').style.display='none';$('login').style.display='block';status($('loginStatus'),'Your account is not yet authorized. Please contact the project administrator.',true);return false}
 $('login').style.display='none';$('dashboard').style.display='block';$('signedInAs').textContent='Signed in as '+user.email;return true}
 async function boot(){const {data:{session}}=await supabase.auth.getSession();if(session&&await checkAdmin(session.user))await loadAll()}
+$('resetButton').onclick=async()=>{const email=$('email').value.trim().toLowerCase();if(email!==ADMIN_EMAIL){status($('loginStatus'),'Use the authorized administrator email.',true);return}const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:location.href.split('#')[0]});if(error){status($('loginStatus'),error.message,true);return}status($('loginStatus'),'Password setup link sent. Open the email on this device, then set your new password here.')};
+$('newPasswordForm').addEventListener('submit',async e=>{e.preventDefault();const password=$('newPassword').value;const {error}=await supabase.auth.updateUser({password});if(error){status($('loginStatus'),error.message,true);return}status($('loginStatus'),'Password updated. You can now sign in with your new password.');$('newPasswordForm').style.display='none';$('loginForm').style.display='block'});
+
 $('loginForm').addEventListener('submit',async e=>{e.preventDefault();const email=$('email').value.trim().toLowerCase();if(email!==ADMIN_EMAIL){status($('loginStatus'),'This email is not authorized.',true);return}const b=$('loginButton');b.disabled=true;try{const password=$('password').value;const {error}=await supabase.auth.signInWithPassword({email,password});if(error)throw error;status($('loginStatus'),'Signed in. Loading your dashboard…')}catch(err){status($('loginStatus'),err.message,true)}finally{b.disabled=false}});
-supabase.auth.onAuthStateChange(async(_event,session)=>{if(session){if(await checkAdmin(session.user))await loadAll()}else{$('dashboard').style.display='none';$('login').style.display='block'}});
+supabase.auth.onAuthStateChange((event,session)=>{if(event==='PASSWORD_RECOVERY'){$('loginForm').style.display='none';$('newPasswordForm').style.display='block';status($('loginStatus'),'Choose a new password for the administrator account.');return}if(session){checkAdmin(session.user).then(ok=>{if(ok)loadAll()})}else{$('dashboard').style.display='none';$('login').style.display='block'}});
 $('signOutBtn').onclick=async()=>{await supabase.auth.signOut()};
 $('refreshBtn').onclick=loadAll;
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-kind]');if(!b)return;kind=b.dataset.kind;$('tabs').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));render()});
