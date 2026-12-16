@@ -65,10 +65,10 @@ window.loginAdmin=async function loginAdmin(){const email=$('email').value.trim(
 studentLifeDb.auth.onAuthStateChange((event,session)=>{if(event==='PASSWORD_RECOVERY'){$('loginForm').style.display='none';$('newPasswordForm').style.display='block';status($('loginStatus'),'Choose a new password for the administrator account.');return}if(event==='SIGNED_OUT'){$('dashboard').style.display='none';$('login').style.display='block'}});
 $('signOutBtn').onclick=async()=>{await studentLifeDb.auth.signOut()};
 $('refreshBtn').onclick=loadAll;
-function downloadFile(name,content,type){const blob=new Blob([content],{type});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
+function downloadFile(name,content,type){const blob=new Blob([content],{type});const url=window.URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;a.click();window.URL.revokeObjectURL(url)}
 function currentFiltered(){const st=$('statusFilter').value,q=$('search').value.trim().toLowerCase();return rows.filter(r=>(kind==='all'||r._kind===kind)&&(st==='all'||r.status===st)&&(!q||[r.reference_no,r.organization_name,r.requester_name,r.requester_email,r.campus].some(v=>String(v||'').toLowerCase().includes(q))))}
 $('exportBtn').onclick=()=>{const data=currentFiltered().map(({_kind,...r})=>({...r,record_type:_kind}));downloadFile('student-life-records-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(data,null,2),'application/json')};
-$('printListBtn').onclick=()=>{document.querySelectorAll('.record').forEach(x=>x.classList.remove('print-target'));window.print()};
+$('printListBtn').onclick=()=>{document.querySelectorAll('.record').forEach(x=>x.classList.add('print-target'));window.print()};
 
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-kind]');if(!b)return;kind=b.dataset.kind;$('tabs').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));render()});
 $('statusFilter').onchange=render;$('search').oninput=render;
