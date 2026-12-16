@@ -83,28 +83,46 @@ $('countOrg').textContent=o.data.length;$('countMembers').textContent=m.data.len
 $('countPending').textContent=rows.filter(x=>['submitted','under_review','needs_changes'].includes(x.status)).length;render();$('dashStatus').style.display='none';
 }catch(err){status($('dashStatus'),'Could not load submissions: '+err.message,true);$('records').innerHTML='<div class="empty">Unable to load records. Check database access policies.</div>'}}
 
-function recordEntries(r){return Object.entries(r).filter(([k])=>k!=='_kind').map(([k,v])=>[k.replaceAll('_',' ').replace(/\\b\\w/g,c=>c.toUpperCase()),typeof v==='object'&&v!==null?JSON.stringify(v,null,2):fmt(v)]);}
+function recordSections(r){
+ const sec=(title,items)=>({title,items:items.map(([k,v])=>[k,fmt(v)])});
+ if(r._kind==='organization')return [
+  sec('Application Information',[['Application type',r.application_type],['Organization name',r.organization_name],['State campus',r.campus],['Semester',r.semester],['Type of organization',r.organization_type],['Average number of members',r.average_members]]),
+  sec('Student Officers',[['President name',r.president_name],['President email',r.president_email],['Vice President name',r.vice_president_name],['Vice President email',r.vice_president_email],['Secretary name',r.secretary_name],['Secretary email',r.secretary_email],['Treasurer name',r.treasurer_name],['Treasurer email',r.treasurer_email],...(Array.isArray(r.additional_officers)?r.additional_officers.flatMap((o,i)=>[['Additional Officer '+(i+1)+' name',o.name],['Additional Officer '+(i+1)+' email',o.email]]):[])]),
+  sec('Organization Advisers',[['Adviser name',r.advisor_name],['Adviser email',r.advisor_email],['Co-Adviser name',r.co_advisor_name],['Co-Adviser email',r.co_advisor_email]]),
+  sec('Constitution / By-Laws',[['Attachment',r.bylaws_attachment_path?'File attached':'Not provided']])
+ ];
+ if(r._kind==='membership')return [sec('Organization Information',[['Club / organization name',r.organization_name],['Campus',r.campus],['Semester',r.semester],['Membership list attachment',r.attachment_path?'File attached':'Not provided']])];
+ const roster=r.participant_roster&&typeof r.participant_roster==='object'?(r.participant_roster.file_name||'File attached'):r.participant_roster;
+ return [
+  sec('Request Information',[['Type of request',r.request_type],['Name of recognized student organization',r.organization_name],['Type of student organization',r.organization_type],['Date of request',r.request_date],['Date and time of activity',r.activity_datetime]]),
+  sec('Activity Details',[['Description of activity',r.activity_description],['Anticipated number of participants',r.anticipated_participants],['Participant roster',roster],['Intended outcomes',r.intended_outcomes],['Benchmarks for success',r.success_benchmarks],['Type of assessment (including instrumentation)',r.assessment_method]]),
+  sec('Funds & Other Assistance',[['Total funds requested (USD)',r.funds_requested===null||r.funds_requested===undefined?'':Number(r.funds_requested).toFixed(2)],['Requested items and estimated costs',r.requested_items],['Other assistance requested',r.other_assistance],['Supporting attachment',r.attachment_path?'File attached':'Not provided']]),
+  sec('Requester Information',[['Name of requester',r.requester_name],['Requester email',r.requester_email]])
+ ];
+}
 function recordFileBase(r){return (r.reference_no||r.organization_name||'student-life-record').toString().replace(/[^a-z0-9-_]+/gi,'-').replace(/-+/g,'-');}
 async function saveRecordWord(r,button){
  const prior=button.textContent;button.disabled=true;button.textContent='Preparing…';
  try{
-  const {Document,Packer,Paragraph,TextRun,HeadingLevel}=await import('https://esm.sh/docx@9.5.1');
+  const {Document,Packer,Paragraph,TextRun,HeadingLevel,AlignmentType,BorderStyle}=await import('https://esm.sh/docx@9.5.1');
   const kindLabel=r._kind==='organization'?'Club & Organization Registration':r._kind==='membership'?'Membership Master List':'Activity Approval & Funds Request';
   const children=[
-   new Paragraph({text:'COLLEGE OF MICRONESIA–FSM',heading:HeadingLevel.HEADING_1,alignment:'center'}),
-   new Paragraph({text:'OFFICE OF STUDENT LIFE',alignment:'center'}),
-   new Paragraph({text:kindLabel,heading:HeadingLevel.HEADING_2}),
-   new Paragraph({children:[new TextRun({text:'Reference No.: ',bold:true}),new TextRun(String(r.reference_no||'—'))]}),
-   new Paragraph({children:[new TextRun({text:'Submitted: ',bold:true}),new TextRun(r.submitted_at?new Date(r.submitted_at).toLocaleString():'—')]}),
-   new Paragraph({text:'Submitted Record Details',heading:HeadingLevel.HEADING_2})
+   new Paragraph({text:'COLLEGE OF MICRONESIA–FSM',heading:HeadingLevel.HEADING_1,alignment:AlignmentType.CENTER,spacing:{after:80}}),
+   new Paragraph({text:'OFFICE OF STUDENT LIFE',alignment:AlignmentType.CENTER,spacing:{after:260}}),
+   new Paragraph({text:kindLabel,heading:HeadingLevel.HEADING_2,spacing:{before:180,after:180}}),
+   new Paragraph({children:[new TextRun({text:'Reference No.: ',bold:true}),new TextRun(String(r.reference_no||'—'))],spacing:{after:80}}),
+   new Paragraph({children:[new TextRun({text:'Submitted: ',bold:true}),new TextRun(r.submitted_at?new Date(r.submitted_at).toLocaleString():'—')}],spacing:{after:220}})
   ];
-  for(const [label,value] of recordEntries(r)){
-   children.push(new Paragraph({children:[new TextRun({text:label+': ',bold:true}),new TextRun({text:String(value)})],spacing:{after:120}}));
+  for(const section of recordSections(r)){
+   children.push(new Paragraph({text:section.title,heading:HeadingLevel.HEADING_3,border:{bottom:{color:'174B79',style:BorderStyle.SINGLE,size:8,space:4}},spacing:{before:220,after:120},keepNext:true}));
+   for(const [label,value] of section.items){
+    children.push(new Paragraph({children:[new TextRun({text:label+': ',bold:true}),new TextRun({text:String(value||'—')})],spacing:{after:120},keepLines:true}));
+   }
   }
-  children.push(new Paragraph({text:'Adviser Acknowledgment',heading:HeadingLevel.HEADING_2,spacing:{before:500,after:250}}));
-  children.push(new Paragraph({text:'Signature: ______________________________________________',spacing:{after:250}}));
+  children.push(new Paragraph({text:'Adviser Acknowledgment',heading:HeadingLevel.HEADING_3,spacing:{before:500,after:220},keepNext:true}));
+  children.push(new Paragraph({text:'Signature: ______________________________________________',spacing:{after:300}}));
   children.push(new Paragraph({text:'Date: ____________________________________________________'}));
-  const doc=new Document({sections:[{properties:{},children}]});
+  const doc=new Document({styles:{default:{document:{run:{font:'Arial',size:22}}}},sections:[{properties:{page:{margin:{top:900,right:900,bottom:900,left:900}}},children}]});
   const blob=await Packer.toBlob(doc);
   downloadFile(recordFileBase(r)+'.docx',blob,'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
  }catch(err){status($('dashStatus'),'Could not create Word document: '+(err.message||err),true)}
@@ -114,8 +132,10 @@ async function saveRecordExcel(r,button){
  const prior=button.textContent;button.disabled=true;button.textContent='Preparing…';
  try{
   const XLSX=await import('https://cdn.sheetjs.com/xlsx-0.20.3/package/xlsx.mjs');
-  const data=[['COM-FSM · Office of Student Life'],['Submitted Record'],['Record type',r._kind],['Reference No.',r.reference_no||'—'],['Submitted',r.submitted_at||'—'],[],['Field','Submitted Information'],...recordEntries(r)];
-  const ws=XLSX.utils.aoa_to_sheet(data);ws['!cols']=[{wch:32},{wch:90}];
+  const data=[['COLLEGE OF MICRONESIA–FSM'],['OFFICE OF STUDENT LIFE'],[r._kind==='organization'?'Club & Organization Registration':r._kind==='membership'?'Membership Master List':'Activity Approval & Funds Request'],['Reference No.',r.reference_no||'—'],['Submitted',r.submitted_at?new Date(r.submitted_at).toLocaleString():'—'],[]];
+  for(const section of recordSections(r)){data.push([section.title]);for(const [label,value] of section.items)data.push([label,value]);data.push([]);}
+  data.push(['ADVISER ACKNOWLEDGMENT'],['Signature',''],['Date','']);
+  const ws=XLSX.utils.aoa_to_sheet(data);ws['!cols']=[{wch:42},{wch:85}];ws['!freeze']={xSplit:0,ySplit:5};
   const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Submission');
   XLSX.writeFile(wb,recordFileBase(r)+'.xlsx');
  }catch(err){status($('dashStatus'),'Could not create Excel file: '+(err.message||err),true)}
