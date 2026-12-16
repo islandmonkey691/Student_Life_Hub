@@ -46,7 +46,7 @@ button,select,input{font:inherit}button{border:0;border-radius:9px;padding:10px 
 <script>
 const $=id=>document.getElementById(id);
 function status(el,msg,error=false){el.textContent=msg;el.className='status'+(error?' error':'');el.style.display='block'}
-const URL='https://jtqxhyesqzjexdvbqian.supabaseClient.co';
+const URL='https://jtqxhyesqzjexdvbqian.supabase.co';
 const KEY='sb_publishable_32ZeMKYcnbt36wTz-onhNA_uaugkQmE';
 const ADMIN_EMAIL='stepmara@comfsm.edu.fm';
 if(!window.supabase){$('loginButton').disabled=true;status($('loginStatus'),'Both sign-in library sources failed to load. Check your internet connection, then refresh.',true);throw new Error('Supabase client library failed to load from both CDNs');}
