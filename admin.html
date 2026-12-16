@@ -59,14 +59,25 @@ document.addEventListener('DOMContentLoaded', function () {
 
 const $=id=>document.getElementById(id);
 function status(el,msg,error=false){el.textContent=msg;el.className='status'+(error?' error':'');el.style.display='block'}
-const URL='https://tahecyfdkpmiuzihcyrq.supabase.co';
-const KEY='sb_publishable_pYxiLwSdA6MpsBTj0gWLjw_aqHxU-Fq';
+const SUPABASE_URL = 'https://tahecyfdkpmiuzihcyrq.supabase.co'.trim();
+const SUPABASE_KEY = 'sb_publishable_pYxiLwSdA6MpsBTj0gWLjw_aqHxU-Fq'.trim();
 const ADMIN_EMAIL='stepmara@comfsm.edu.fm';
 if (!window.supabase || typeof window.supabase.createClient !== 'function') {
   status($('loginStatus'),'The sign-in service could not load. Please refresh the page and try again.',true);
   throw new Error('Supabase browser SDK failed to load');
 }
-const studentLifeDb = window.supabase.createClient(URL,KEY);
+let parsedSupabaseUrl;
+try {
+  parsedSupabaseUrl = new window.URL(SUPABASE_URL);
+} catch (error) {
+  status($('loginStatus'),'The Supabase project URL is not a valid URL. Please contact the dashboard administrator.',true);
+  throw error;
+}
+if (!['https:', 'http:'].includes(parsedSupabaseUrl.protocol) || !parsedSupabaseUrl.hostname.endsWith('.supabase.co')) {
+  status($('loginStatus'),'The Supabase project URL is not a valid Supabase HTTPS address.',true);
+  throw new Error('Invalid Supabase project URL configuration');
+}
+const studentLifeDb = window.supabase.createClient(parsedSupabaseUrl.toString().replace(/\/$/, ''), SUPABASE_KEY);
 let rows=[],kind='all';
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function fmt(v){if(v===null||v===undefined||v==='')return '—';if(Array.isArray(v))return v.map(x=>typeof x==='object'?JSON.stringify(x):x).join('\n');if(typeof v==='object')return JSON.stringify(v,null,2);return String(v)}
