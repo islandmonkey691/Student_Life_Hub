@@ -1,181 +1,32 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#123c2d">
-<title>Island Christmas Secret Santa 2026 🎄</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>COM-FSM Student Life Hub</title>
 <style>
-:root{--green:#123c2d;--green2:#205d45;--red:#a52f39;--cream:#fff9ee;--gold:#d6ad5c;--ink:#26372e;--muted:#78847c;--line:#eadfce}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;color:var(--ink);font-family:Georgia,'Times New Roman',serif;position:relative;background:radial-gradient(ellipse at 12% 12%,#fff 0,transparent 34%),radial-gradient(ellipse at 88% 38%,#e2efdf 0,transparent 38%),linear-gradient(135deg,#fff9ee 0%,#f7f0df 48%,#e7f0e6 100%);background-attachment:fixed}
-body:before,body:after{content:"";position:fixed;inset:-120px;pointer-events:none;z-index:0;background-repeat:repeat;background-size:230px 230px;background-image:radial-gradient(3px 3px at 24px 36px,#fff 98%,transparent),radial-gradient(2px 2px at 118px 92px,#fff9df 98%,transparent),radial-gradient(2px 2px at 184px 178px,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 72px 198px,#fff 98%,transparent);opacity:.72;animation:snowfall 22s linear infinite}
-body:after{background-size:310px 310px;background-position:90px 40px;opacity:.42;animation:snowfall 34s linear infinite reverse}
-@keyframes snowfall{from{transform:translate3d(0,-30px,0)}to{transform:translate3d(35px,90px,0)}}
-header,.wrap{position:relative;z-index:1}
-header{padding:34px 16px 32px;text-align:center;color:#fff8e9;background:radial-gradient(ellipse at 50% -35%,#4b8a61 0,transparent 62%),linear-gradient(135deg,#0c3025,#1d5b43 58%,#123b2e);position:relative;overflow:hidden;box-shadow:0 8px 28px #153c2b26}
-header:before,header:after{content:"✦";position:absolute;color:#e4c477;font-size:54px;opacity:.55;animation:twinkle 3.2s ease-in-out infinite alternate}
-@keyframes twinkle{from{opacity:.28;transform:scale(.86) rotate(-8deg)}to{opacity:.9;transform:scale(1.08) rotate(8deg)}}
-.admin-top{position:absolute;top:16px;right:20px;z-index:2;display:inline-flex;align-items:center;gap:6px;padding:9px 15px;border:1px solid #e4c47799;border-radius:999px;background:#ffffff18;color:#fff8e9;text-decoration:none;font:700 12px Arial,sans-serif;backdrop-filter:blur(5px);transition:background .18s,transform .18s}.admin-top:hover{background:#ffffff30;transform:translateY(-1px)}@media(max-width:520px){.admin-top{top:12px;right:12px;padding:8px 11px;font-size:11px}header{padding-top:55px}}
-@media(prefers-reduced-motion:reduce){body:before,body:after,header:before,header:after{animation:none}}
-header:before,header:after{content:"✦";position:absolute;color:#e4c477;font-size:54px;opacity:.55}header:before{left:8%;top:16px}header:after{right:9%;bottom:12px}
-h1{font-size:clamp(30px,5vw,46px);margin:8px 0}.sub{font:14px Arial,sans-serif;color:#e8ddc8}.countdown{display:inline-flex;align-items:center;gap:8px;margin-top:15px;padding:9px 16px;border:1px solid #e4c47788;border-radius:999px;background:#ffffff12;color:#ffe6ad;font:700 13px Arial,sans-serif;letter-spacing:.5px}.countdown strong{font-size:19px;color:#fff}.hero-cta{display:inline-flex;margin-top:19px;padding:12px 22px;border-radius:999px;background:#f5dfad;color:#173d2e;text-decoration:none;font:700 14px Arial,sans-serif;box-shadow:0 5px 16px #0002}.hero-cta:hover{background:#fff0cb;transform:translateY(-1px)}
-.wrap{width:min(1050px,93%);margin:26px auto 55px}.intro{padding:20px 22px;border:1px solid var(--line);border-radius:16px;background:#fffdf8;font:15px/1.75 Arial,sans-serif;color:#45564b}.intro b{color:var(--green);font-size:16px}.intro .closing{display:block;margin-top:9px;color:#8b343b;font-weight:700}
-.columns{display:grid;grid-template-columns:1fr;gap:18px;align-items:start;margin-top:18px}#send-letter{display:none}#send-letter.show{display:block}.panel{background:#fffdf9;border:1px solid var(--line);border-radius:19px;padding:22px;box-shadow:0 12px 32px #47321a0c}
-h2{font-size:25px;color:var(--green);margin:0 0 9px}h3{color:var(--green);margin:0 0 10px}.muted{font:13px/1.55 Arial,sans-serif;color:var(--muted)}
-label{display:block;margin:13px 0 6px;font:700 13px Arial,sans-serif;color:#45564b}input,textarea{width:100%;padding:12px 13px;border:1px solid #dcd2c3;border-radius:10px;background:white;color:var(--ink);font:15px Arial,sans-serif}textarea{min-height:145px;resize:vertical}
-input:focus,textarea:focus,button:focus{outline:3px solid #d6ad5c80;outline-offset:2px}
-.check{display:flex;gap:9px;align-items:flex-start;margin-top:15px;font:13px/1.5 Arial,sans-serif;color:#45564b}.check input{width:auto;margin:2px 0 0;flex:none}
-button{border:0;border-radius:999px;padding:12px 17px;font:700 14px Arial,sans-serif;cursor:pointer}.primary{background:var(--green);color:white}.secondary{background:#f0e7d8;color:var(--green)}button:disabled{opacity:.58;cursor:not-allowed}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.status{font:13px/1.5 Arial,sans-serif;margin-top:12px;color:#65746a}.status.error{color:#a12b32}.status.ok{color:#1b6947}
-.wallhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.dashboard{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:17px 0 5px}.stat{padding:13px 12px;border:1px solid #eadfc9;border-radius:13px;background:linear-gradient(145deg,#fffaf0,#f5ead7);min-width:0}.stat-icon{font-size:19px}.stat-value{display:block;margin-top:5px;color:var(--green);font:700 21px Arial,sans-serif}.stat-label{display:block;margin-top:4px;color:#7a796d;font:11px/1.35 Arial,sans-serif}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:11px;margin-top:14px}
-.envelope{width:100%;min-height:154px;border:1px solid #e4cfa8;border-radius:15px;background:linear-gradient(155deg,#fffdf8,#f3e5cf);padding:16px 12px;text-align:center;box-shadow:0 7px 18px #42290e10;transition:transform .18s}.envelope:not(:disabled):hover{transform:translateY(-3px)}
-.envicon{display:block;font-size:37px;margin:0 0 5px}.to{font:700 14px Arial,sans-serif;color:#7d292f;overflow-wrap:anywhere}.from{font:12px Arial,sans-serif;color:#756e61;margin-top:7px}.lock{font:12px Arial,sans-serif;color:#96743a;margin-top:10px}
-.empty{padding:25px 10px;text-align:center;color:var(--muted);font:14px Arial,sans-serif}.letter{max-width:650px;margin:20px auto 0;padding:26px;background:#fffaf0;border:1px solid #e5d2aa;border-radius:15px;box-shadow:0 10px 30px #30201012}.lettertop{text-align:center;color:#b58a42;letter-spacing:7px;margin-bottom:18px}.lettermeta{font:13px/1.7 Arial,sans-serif;color:#8c3036;font-weight:bold}.letter h3{text-align:center;margin:22px 0}.letterbody{white-space:pre-wrap;overflow-wrap:anywhere;font-size:17px;line-height:1.75}.foot{text-align:center;color:#7c887f;font:12px Arial,sans-serif;margin:28px 0}
-@media(max-width:760px){.columns{grid-template-columns:1fr}.panel{padding:18px}.wrap{width:94%}}@media(max-width:420px){.dashboard{gap:7px}.stat{padding:10px 8px}.stat-value{font-size:18px}.stat-label{font-size:10px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-
-.delivery-options{display:grid;gap:9px;margin-top:9px}
-.delivery-option{display:flex;align-items:flex-start;gap:11px;margin:0;padding:13px;border:1px solid var(--line);border-radius:12px;background:#fffdf8;cursor:pointer}
-.delivery-option:has(input:checked){border-color:var(--green2);background:#edf5ed;box-shadow:0 0 0 1px #205d4520}
-.delivery-option input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--green2);flex:0 0 auto}
-.delivery-option span{display:grid;gap:4px}.delivery-option b{font-size:14px;color:var(--green)}
-.delivery-option small{font-size:12px;line-height:1.45;color:var(--muted);font-weight:normal}
-.email-field{margin-top:10px;padding:13px;border-radius:12px;background:#f7f4eb;border:1px solid var(--line)}
-.field-note{font:12px/1.55 Arial,sans-serif;color:var(--muted);margin:8px 0 0}\n.privacy-note{margin:20px auto 0;padding:17px 19px;max-width:900px;border:1px solid #eadfce;border-radius:14px;background:#fffdf8;color:#45564b;font:13px/1.65 Arial,sans-serif}.privacy-note b{color:#123c2d}
-.hidden{display:none!important}
-</style>
-</head>
+:root{--navy:#102d50;--blue:#174b79;--gold:#d6ad48;--ink:#1c2938;--muted:#64748b;--bg:#f4f7fb;--line:#dce4ed}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:linear-gradient(120deg,#0d2948,#1b527e);color:white;padding:30px 20px 26px;border-bottom:5px solid var(--gold)}
+.wrap{max-width:1080px;margin:auto}.brand{display:flex;align-items:center;gap:15px}.seal{width:58px;height:58px;border:2px solid #e4c46c;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#f0d27d;letter-spacing:1px}.eyebrow{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#d7e4ef}.brand h1{font-size:clamp(22px,4vw,32px);margin:2px 0}.brand p{margin:0;color:#d9e5ef}.intro{padding:28px 0 4px}.intro h2{margin:0 0 6px;font-size:25px}.intro p{margin:0;color:var(--muted)}
+main{max-width:1080px;margin:0 auto;padding:24px 20px 60px}.notice{background:#fff8e7;border:1px solid #f0d99d;border-radius:12px;padding:13px 16px;color:#664d16;margin:20px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}.card{background:white;border:1px solid var(--line);border-radius:15px;padding:20px;box-shadow:0 4px 14px #18334d0a}.card h3{margin:8px 0 4px;font-size:19px}.card p{margin:0;color:var(--muted);font-size:14px}.num{width:38px;height:38px;border-radius:11px;background:#eaf1f8;color:var(--blue);display:grid;place-items:center;font-weight:800}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}button,.btn{border:0;border-radius:9px;padding:10px 14px;background:var(--blue);color:white;font-weight:650;cursor:pointer;text-decoration:none}button.secondary{background:#edf2f7;color:#183b5b}button:hover{filter:brightness(.95)}.panel{display:none;margin-top:22px}.panel.active{display:block}.panelhead{display:flex;align-items:center;justify-content:space-between;gap:10px}.panelhead h2{margin:0}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}label{font-size:13px;font-weight:700;color:#334155}input,select,textarea{width:100%;border:1px solid #cbd5e1;border-radius:8px;padding:11px;font:inherit;background:white}textarea{min-height:95px;resize:vertical}.hint{font-size:12px;color:var(--muted)}.sectiontitle{grid-column:1/-1;border-bottom:1px solid var(--line);padding-bottom:7px;margin:9px 0 0;color:var(--blue);font-weight:800}.roster{display:grid;grid-template-columns:1fr 1fr;gap:10px}.foot{border-top:1px solid var(--line);padding:20px;text-align:center;color:var(--muted);font-size:13px}
+@media(max-width:600px){.formgrid{grid-template-columns:1fr}.field.full,.sectiontitle{grid-column:auto}.brand{align-items:flex-start}.seal{width:48px;height:48px;flex-shrink:0}}
+</style></head>
 <body>
-<header><a class="admin-top" href="admin.html" aria-label="Open administrator dashboard">🔐 Admin</a><div style="font-size:25px">🎄 ✨ 🎁 ✨ 🎄</div><h1>Island Christmas Secret Santa</h1><div class="sub">A little kindness makes the season brighter · 2026</div><div class="countdown" id="christmasCountdown" role="status" aria-live="polite">🎄 <strong>—</strong> DAYS UNTIL CHRISTMAS EVE</div><br><button class="hero-cta" id="showLetterButton" type="button" aria-controls="send-letter" aria-expanded="false">✉️ Send a Christmas Letter</button></header>
-<main class="wrap">
-<div class="intro">💌 <b>Share the Joy of Christmas!</b><br>Christmas is a season of kindness, love, and giving. Send a heartfelt letter, share a little encouragement, or surprise someone with a thoughtful Christmas wish. A few kind words can brighten someone's day and make this holiday season even more special.<span class="closing">Every letter is reviewed by an administrator before approval and publication. Approved envelopes hold a little Christmas magic, waiting to be discovered on Christmas Eve. ❤️<br>Let kindness be your gift, and let the Christmas spirit bring us closer together! ✨</span></div>
-<div class="columns">
-<section class="panel" id="send-letter">
-<h2>✉️ Send a Letter</h2>
-<p class="muted">Write your Christmas message, then choose how you'd like your letter delivered. Every submission is reviewed by an administrator first.</p>
-<form id="letterForm">
-<label for="senderName">Your nickname (sender)</label>
-<input id="senderName" maxlength="120" autocomplete="name" required placeholder="Choose a nickname to use">
-<label for="recipientName">Recipient's nickname</label>
-<input id="recipientName" maxlength="120" required placeholder="Enter the nickname they use">
-<label for="deliveryMode">How should your letter be delivered?</label>
-<div class="delivery-options" role="radiogroup" aria-label="Letter delivery method">
-<label class="delivery-option"><input type="radio" name="deliveryMode" value="public" checked><span><b>🌟 Public Wall</b><small>Display a sealed envelope on the Christmas wall.</small></span></label>
-<label class="delivery-option"><input type="radio" name="deliveryMode" value="private"><span><b>💌 Private Email</b><small>Send the letter directly to the recipient's email.</small></span></label>
-<label class="delivery-option"><input type="radio" name="deliveryMode" value="both"><span><b>🎄 Both</b><small>Show a sealed public envelope and send a private email.</small></span></label>
+<header><div class="wrap"><div class="brand"><div class="seal">COM</div><div><div class="eyebrow">College of Micronesia–FSM</div><h1>Student Life Hub</h1><p>Clubs · Organizations · Activities · Student Engagement</p></div></div></div></header>
+<main><section class="intro"><h2>Welcome to the Student Life Portal</h2><p>Use this open dashboard to submit organization registration, renewal, updates, and activity or funding requests.</p></section>
+<div class="notice"><strong>Before you begin:</strong> Complete all required information and provide the supporting member roster. Activity and funds requests must be submitted at least two weeks before the scheduled event.</div>
+<div class="grid">
+<article class="card"><div class="num">01</div><h3>Club & Organization Registration</h3><p>Start a new organization registration, renew an existing registration, or update organization information and officers.</p><div class="actions"><button onclick="showPanel('registration','New Registration')">New</button><button class="secondary" onclick="showPanel('registration','Renewal')">Renew</button><button class="secondary" onclick="showPanel('registration','Update')">Update</button></div></article>
+<article class="card"><div class="num">02</div><h3>Activity Approval & Funds Request</h3><p>Submit one combined request for activity approval, financial assistance, and other departmental support.</p><div class="actions"><button onclick="showPanel('activity')">Open application</button></div></article>
+<article class="card"><div class="num">03</div><h3>Membership Master List</h3><p>Provide the current members of your club or organization, including each member’s full name and school ID.</p><div class="actions"><button onclick="showPanel('roster')">Prepare member list</button></div></article>
 </div>
-<div id="recipientEmailWrap" class="email-field hidden">
-<label for="recipientEmail">Recipient's email address</label>
-<input id="recipientEmail" type="email" maxlength="254" autocomplete="email" placeholder="name@example.com">
-<p class="field-note">🔒 This email address is stored separately and is not visible to administrators or the public.</p>
-</div>
-<label for="subject">Letter title</label>
-<input id="subject" maxlength="120" value="A Christmas Wish" required>
-<label for="message">Your Christmas letter</label>
-<textarea id="message" maxlength="3000" required placeholder="Write a kind note, a Christmas wish, or a few words to brighten someone's day…"></textarea>
-<label class="check"><input id="revealSender" type="checkbox"><span><b>Show my nickname on the public letter.</b><br>For Public Wall or Both, your nickname can appear when the letter opens. If unchecked, the letter stays from “Secret Santa.”</span></label>
-<p class="field-note">🎁 All letters stay private while pending review. Email delivery is being prepared; choosing an email option saves your preference but does not send or schedule an email yet.</p>
-<div class="actions"><button class="primary" id="sendButton" type="submit">Submit for Review 🎁</button><button class="secondary" id="cancelLetterButton" type="button">Close</button></div>
-<div id="formStatus" class="status" role="status" aria-live="polite"></div>
-</form>
-</section>
-<section class="panel">
-<div class="wallhead"><div><h2>🎄 Christmas Envelope Wall</h2><div class="muted">Approved envelopes are sealed until December 24, 2026.</div></div><button class="secondary" id="refreshButton" type="button">↻ Refresh</button></div>
-<div class="dashboard" aria-label="Island Christmas Secret Santa dashboard"><div class="stat"><span class="stat-icon">💌</span><span class="stat-value" id="totalLetters">—</span><span class="stat-label">Christmas letters</span></div><div class="stat"><span class="stat-icon">🔒</span><span class="stat-value" id="sealedLetters">—</span><span class="stat-label">Sealed envelopes</span></div><div class="stat"><span class="stat-icon">🎄</span><span class="stat-value" id="openingDate">Dec 24</span><span class="stat-label">Christmas Eve opening</span></div></div><div id="wallStatus" class="status" role="status" aria-live="polite">Loading envelopes…</div><div id="envelopes" class="grid"></div>
-<div id="openedLetter"></div>
-</section>
-</div>
-<div class="foot">Island Christmas Secret Santa · 2026<br>Share kindness. Keep the Christmas spirit alive. ❤️<br><a href="admin.html" style="color:inherit;opacity:.7;text-decoration:none">Admin</a></div>\n<div class="privacy-note"><b>🔒 Privacy, Safety & Data Protection</b><br>Every letter is reviewed by an administrator before approval and publication to help prevent unlawful or harmful content, including bullying, threats, violence, harassment, and inappropriate language. For Public Wall or Both, use nicknames: the recipient’s nickname appears on the envelope and letter, and the sender’s nickname appears only if the sender opts in. For Private Email, nicknames are not displayed on the public wall. Email addresses and private contact details are stored separately and are hidden from administrators and the public. The automatic deletion date and schedule will be confirmed and published here before the retention deadline.</div>
-</main>
+<section id="registration" class="panel card"><div class="panelhead"><h2>Organization application</h2><button class="secondary" onclick="hidePanels()">Close</button></div><form onsubmit="previewSubmit(event,'Organization application')"><div class="formgrid"><div class="field"><label>Application type *</label><select id="regtype" required><option>New Registration</option><option>Renewal</option><option>Update</option></select></div><div class="field"><label>Organization name *</label><input required></div><div class="field"><label>State campus *</label><input required></div><div class="field"><label>Semester *</label><input placeholder="e.g. Spring 2027" required></div><div class="field"><label>Type of organization *</label><select required><option value="">Select type</option><option>Academic</option><option>Arts/Performing Arts</option><option>Career-Related</option><option>Cultural/Ethnic Heritage</option><option>Publication</option><option>Recreational</option><option>Religious</option><option>Social/Political Action</option><option>Special Interest</option></select></div><div class="field"><label>Average number of members *</label><input type="number" min="0" required></div><div class="sectiontitle">Student officers</div><div class="field"><label>President name</label><input required></div><div class="field"><label>President email</label><input type="email" required></div><div class="field"><label>Vice President name</label><input required></div><div class="field"><label>Vice President email</label><input type="email" required></div><div class="field"><label>Secretary name</label><input required></div><div class="field"><label>Secretary email</label><input type="email" required></div><div class="field"><label>Treasurer name</label><input required></div><div class="field"><label>Treasurer email</label><input type="email" required></div><div class="field"><label>Additional Officer 1 name</label><input ></div><div class="field"><label>Additional Officer 1 email</label><input type="email" ></div><div class="field"><label>Additional Officer 2 name</label><input ></div><div class="field"><label>Additional Officer 2 email</label><input type="email" ></div></div><p class="hint">The official Student Organization Registration Form is the basis for these fields.</p><div class="actions"><button type="submit">Review application</button></div></form></section>
+<section id="activity" class="panel card"><div class="panelhead"><h2>Activity Approval & Funds Request</h2><button class="secondary" onclick="hidePanels()">Close</button></div><p class="hint">Submit at least two weeks before the event. Complete the form in its entirety.</p><form onsubmit="previewSubmit(event,'Activity approval and funds request')"><div class="formgrid"><div class="field"><label>Name of recognized student organization *</label><input required></div><div class="field"><label>Type of student organization *</label><input required></div><div class="field"><label>Date of request *</label><input type="date" required></div><div class="field"><label>Date/time of activity *</label><input required></div><div class="field full"><label>Description of activity *</label><textarea required></textarea></div><div class="field"><label>Anticipated number of participants *</label><input type="number" min="1" required></div><div class="field"><label>Participant roster</label><input type="file" accept=".xlsx,.xls,.csv,.pdf,.doc,.docx"></div><div class="field"><label>Intended outcomes *</label><textarea required></textarea></div><div class="field"><label>Benchmarks for success *</label><textarea required></textarea></div><div class="field full"><label>Type of assessment (including instrumentation) *</label><textarea required></textarea></div><div class="field full"><label>Total fund assistance requested — list all items in detail</label><textarea></textarea></div><div class="field full"><label>Other assistance requested (transportation, sound/music, rooms, sports equipment, etc.)</label><textarea></textarea></div><div class="field"><label>Student officer name and position *</label><input required></div><div class="field"><label>Organization advisor name *</label><input required></div></div><div class="actions"><button type="submit">Review request</button></div></form></section>
+<section id="roster" class="panel card"><div class="panelhead"><h2>Membership Master List</h2><button class="secondary" onclick="hidePanels()">Close</button></div><form onsubmit="previewSubmit(event,'Membership master list')"><div class="formgrid"><div class="field"><label>Club name *</label><input required></div><div class="field"><label>Semester *</label><input required></div><div class="field"><label>Campus *</label><input required></div><div class="field full"><label>Upload member list (Excel, CSV, Word, or PDF)</label><input type="file" accept=".xlsx,.xls,.csv,.doc,.docx,.pdf"><span class="hint">The official master list asks for each member’s Full Name and School ID No. You may list more than 50 members in the online version.</span></div><div class="field full"><label>Member names and school ID numbers *</label><textarea placeholder="Full Name — School ID&#10;Full Name — School ID" required></textarea></div></div><div class="actions"><button type="submit">Review member list</button></div></form></section>
+<div class="notice" style="margin-top:22px;background:#eef5fb;border-color:#cbddeb;color:#24445f"><strong>Submission service setup:</strong> This is the new portal interface. Online submissions, private storage, reference numbers, and staff review will be activated after the separate Student Life database and secure admin access are connected. Do not enter real student information until that connection is complete.</div>
+</main><footer class="foot">COM-FSM · Department of Student Services · Office of Student Life</footer>
 <script>
-const SUPABASE_URL='https://jtqxhyesqzjexdvbqian.supabase.co';
-const SUPABASE_KEY='sb_publishable_32ZeMKYcnbt36wTz-onhNA_uaugkQmE';
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-const UNLOCK_AT=Date.parse('2026-12-23T13:00:00Z'); // Dec 24, 2026 at 12:00 AM in Pohnpei (UTC+11)
-const $=id=>document.getElementById(id);
-function setStatus(id,message,type=''){const el=$(id);el.textContent=message;el.className='status '+type;}
-function esc(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function unlocked(){return Date.now()>=UNLOCK_AT;}
-function pohnpeiDateParts(date){
- const parts=new Intl.DateTimeFormat('en-US',{timeZone:'Pacific/Pohnpei',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(date);
- return Object.fromEntries(parts.filter(p=>p.type!=='literal').map(p=>[p.type,Number(p.value)]));
-}
-function updateCountdown(){
- const el=$('christmasCountdown');
- const remaining=UNLOCK_AT-Date.now();
- if(remaining<=0){el.innerHTML='🎄 <strong>IT’S HERE!</strong> CHRISTMAS LETTERS ARE OPEN';return;}
- const days=Math.floor(remaining/86400000);
- const hours=Math.floor((remaining%86400000)/3600000);
- const minutes=Math.floor((remaining%3600000)/60000);
- const seconds=Math.floor((remaining%60000)/1000);
- const pad=value=>String(value).padStart(2,'0');
- el.innerHTML='🎄 <strong>'+days+'</strong> DAYS <strong>'+pad(hours)+'</strong> HRS <strong>'+pad(minutes)+'</strong> MIN <strong>'+pad(seconds)+'</strong> SEC UNTIL CHRISTMAS EVE';
-}
-updateCountdown();
-setInterval(updateCountdown,1000);
-function unlockMessage(){return 'The Christmas magic is almost here! This envelope can be opened on December 24, 2026.';}
-function toggleLetterForm(show){
- const panel=$('send-letter'),trigger=$('showLetterButton');
- panel.classList.toggle('show',show);
- trigger.setAttribute('aria-expanded',String(show));
- trigger.textContent=show?'✕ Close Letter Form':'✉️ Send a Christmas Letter';
- if(show){panel.scrollIntoView({behavior:'smooth',block:'start'});$('senderName').focus({preventScroll:true});}
- else {trigger.scrollIntoView({behavior:'smooth',block:'center'});}
-}
-$('showLetterButton').addEventListener('click',()=>toggleLetterForm(!$('send-letter').classList.contains('show')));
-$('cancelLetterButton').addEventListener('click',()=>toggleLetterForm(false));
-function selectedDeliveryMode(){return document.querySelector('input[name="deliveryMode"]:checked')?.value||'public';}
-function updateDeliveryFields(){
- const mode=selectedDeliveryMode(),needsEmail=mode==='private'||mode==='both';
- $('recipientEmailWrap').classList.toggle('hidden',!needsEmail);
- $('recipientEmail').required=needsEmail;
- if(!needsEmail)$('recipientEmail').value='';
-}
-document.querySelectorAll('input[name="deliveryMode"]').forEach(input=>input.addEventListener('change',updateDeliveryFields));
-updateDeliveryFields();
-$('letterForm').addEventListener('submit',async event=>{
- event.preventDefault();
- const sender_name=$('senderName').value.trim(),recipient_name=$('recipientName').value.trim(),subject=$('subject').value.trim(),message=$('message').value.trim(),reveal_sender=$('revealSender').checked,delivery_mode=selectedDeliveryMode();
- const recipient_email=$('recipientEmail').value.trim();
- if(!sender_name||!recipient_name||!subject||!message){setStatus('formStatus','Please complete every required field before submitting.','error');return;}
- if((delivery_mode==='private'||delivery_mode==='both')&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(recipient_email)){setStatus('formStatus','Enter a valid recipient email address for private delivery.','error');return;}
- if(message.length>3000){setStatus('formStatus','Please keep your letter under 3,000 characters.','error');return;}
- $('sendButton').disabled=true;setStatus('formStatus','Submitting your Christmas letter for review…');
- const payload={sender_name,recipient_name,subject,message,reveal_sender,delivery_mode,recipient_email:delivery_mode==='public'?null:recipient_email};
- const {error}=await db.rpc('submit_santa_guest_letter',{p_sender_name:sender_name,p_recipient_name:recipient_name,p_subject:subject,p_message:message,p_reveal_sender:reveal_sender,p_delivery_mode:delivery_mode,p_recipient_email:delivery_mode==='public'?null:recipient_email});
- $('sendButton').disabled=false;
- if(error){setStatus('formStatus','Your letter could not be submitted: '+error.message,'error');return;}
- $('letterForm').reset();$('subject').value='A Christmas Wish';updateDeliveryFields();
- const deliveryText=delivery_mode==='public'?'Your letter will be considered for the public Christmas wall.':delivery_mode==='private'?'Your private email delivery preference and address have been saved securely.':'Your public wall and private email delivery preferences have been saved securely.';
- setStatus('formStatus','Your letter is pending administrator review. '+deliveryText+' Email sending is not active yet. Thank you for sharing Christmas kindness! 🎄','ok');
- await loadEnvelopes();
-});
-async function loadEnvelopes(){
- setStatus('wallStatus','Loading envelopes…');$('openedLetter').innerHTML='';
- const {data,error}=await db.from('santa_guest_envelopes').select('id,recipient_name,created_at,opens_at').order('created_at',{ascending:false});
- if(error){setStatus('wallStatus','The envelope wall is temporarily unavailable. Please try refreshing.','error');return;}
- const host=$('envelopes');host.innerHTML='';$('totalLetters').textContent=String(data?.length||0);$('sealedLetters').textContent=String(unlocked()?0:(data?.length||0));$('openingDate').textContent=unlocked()?'Open now':'Dec 24';
- if(!data||data.length===0){setStatus('wallStatus','No approved letters yet. Send a little Christmas joy and it will appear after administrator review! 🎁');host.innerHTML='<div class="empty">Your first approved envelope will appear here after review.</div>';return;}
- setStatus('wallStatus',unlocked()?'Your Christmas letters are ready to open!':data.length+' little Christmas surprises are waiting safely sealed.');
- data.forEach((item,index)=>{
-  const button=document.createElement('button');button.type='button';button.className='envelope';button.disabled=!unlocked();
-  button.innerHTML='<span class="envicon">💌</span><div class="to">TO: '+esc(item.recipient_name)+'</div><div class="from">A message from Secret Santa</div><div class="lock">'+(unlocked()?'🎄 Tap to open':'🔒 Sealed until Dec 24')+'</div>';
-  button.addEventListener('click',()=>openLetter(item.id));
-  host.appendChild(button);
- });
-}
-async function openLetter(id){
- if(!unlocked()){setStatus('wallStatus',unlockMessage());return;}
- setStatus('wallStatus','Opening your Christmas card…');
- const {data,error}=await db.from('santa_guest_open_letters').select('id,recipient_name,from_label,subject,message,created_at').eq('id',id).maybeSingle();
- if(error||!data){setStatus('wallStatus','This Christmas card is not available yet. Refresh the wall and try again.','error');return;}
- const box=$('openedLetter');
- box.innerHTML='<article class="letter"><div class="lettertop">❄ ✦ 🎄 ✦ ❄</div><div class="lettermeta">FROM: '+esc(data.from_label)+'</div><div class="lettermeta">TO: '+esc(data.recipient_name)+' 💌</div><h3>'+esc(data.subject)+'</h3><div class="letterbody">'+esc(data.message)+'</div><div class="lettertop" style="margin-top:24px;margin-bottom:0">✨ Merry Christmas ✨</div><div class="actions" style="justify-content:center"><button class="secondary" id="closeLetter" type="button">← Back to envelopes</button></div></article>';
- $('closeLetter').addEventListener('click',()=>{box.innerHTML='';});
- box.scrollIntoView({behavior:'smooth',block:'center'});
-}
-$('refreshButton').addEventListener('click',loadEnvelopes);
-loadEnvelopes();
-</script>
-</body>
-</html>
+function showPanel(id,type){hidePanels();document.getElementById(id).classList.add('active');if(type&&id==='registration')document.getElementById('regtype').value=type;document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'})}
+function hidePanels(){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'))}
+function previewSubmit(e,label){e.preventDefault();alert(label+' is ready for review. Secure submission is not active yet; the Student Life database connection must be completed before real applications can be accepted.')}
+</script></body></html>
