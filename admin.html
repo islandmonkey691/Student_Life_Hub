@@ -41,14 +41,31 @@ button,select,input{font:inherit}button{border:0;border-radius:9px;padding:10px 
 <div id="dashStatus" class="status" role="status"></div>
 </section>
 </main>
-<script type="module">
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.4";
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const button = document.getElementById('loginButton');
+  const message = document.getElementById('loginStatus');
+  if (!button) return;
+  button.addEventListener('click', function () {
+    if (!window.supabase || typeof window.supabase.createClient !== 'function') {
+      if (message) { message.textContent = 'Sign-in could not start because the authentication library did not load. Refresh the page and try again.'; message.className = 'status error'; message.style.display = 'block'; }
+    }
+  });
+});
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+
 const $=id=>document.getElementById(id);
 function status(el,msg,error=false){el.textContent=msg;el.className='status'+(error?' error':'');el.style.display='block'}
 const URL='https://tahecyfdkpmiuzihcyrq.supabase.co';
 const KEY='sb_publishable_pYxiLwSdA6MpsBTj0gWLjw_aqHxU-Fq';
 const ADMIN_EMAIL='stepmara@comfsm.edu.fm';
-const studentLifeDb = createClient(URL,KEY);
+if (!window.supabase || typeof window.supabase.createClient !== 'function') {
+  status($('loginStatus'),'The sign-in service could not load. Please refresh the page and try again.',true);
+  throw new Error('Supabase browser SDK failed to load');
+}
+const studentLifeDb = window.supabase.createClient(URL,KEY);
 let rows=[],kind='all';
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function fmt(v){if(v===null||v===undefined||v==='')return '—';if(Array.isArray(v))return v.map(x=>typeof x==='object'?JSON.stringify(x):x).join('\n');if(typeof v==='object')return JSON.stringify(v,null,2);return String(v)}
@@ -193,6 +210,8 @@ if(cardAction){
 }
 const link=e.target.closest('a[data-attachment]');if(link){e.preventDefault();const {data,error}=await studentLifeDb.storage.from(link.dataset.bucket).createSignedUrl(link.dataset.attachment,300);if(error){status($('dashStatus'),'Could not open attachment: '+error.message,true);return}window.open(data.signedUrl,'_blank','noopener');return}
 const b=e.target.closest('.save-review');if(!b)return;const card=b.closest('.record'),id=card.dataset.id,k=card.dataset.kind;const table=k==='organization'?'organization_applications':k==='membership'?'membership_lists':'activity_fund_requests';b.disabled=true;try{const {error}=await studentLifeDb.from(table).update({status:card.querySelector('.new-status').value,reviewer_notes:card.querySelector('.notes').value,reviewed_at:new Date().toISOString()}).eq('id',id);if(error)throw error;status($('dashStatus'),'Review saved for '+id+'.');await loadAll()}catch(err){status($('dashStatus'),'Could not save review: '+err.message,true)}finally{b.disabled=false}});
-boot();
+boot().catch(err => {
+  status($('loginStatus'),'Dashboard initialization failed: '+(err.message||err),true);
+});
 </script>
 </body></html>
