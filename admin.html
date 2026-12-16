@@ -41,16 +41,17 @@ button,select,input{font:inherit}button{border:0;border-radius:9px;padding:10px 
 <div id="dashStatus" class="status" role="status"></div>
 </section>
 </main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4" onerror="document.getElementById('loginStatus').textContent='Sign-in service failed to load. Refresh or check your connection.';document.getElementById('loginStatus').style.display='block';"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4" onerror="document.getElementById('loginStatus').textContent='Primary sign-in library failed; trying backup…';document.getElementById('loginStatus').style.display='block';"></script>
+<script src="https://unpkg.com/@supabase/supabase-js@2.57.4"></script>
 <script>
+const $=id=>document.getElementById(id);
+function status(el,msg,error=false){el.textContent=msg;el.className='status'+(error?' error':'');el.style.display='block'}
 const URL='https://jtqxhyesqzjexdvbqian.supabase.co';
 const KEY='sb_publishable_32ZeMKYcnbt36wTz-onhNA_uaugkQmE';
 const ADMIN_EMAIL='stepmara@comfsm.edu.fm';
-if(!window.supabase){$('loginButton').disabled=true;status($('loginStatus'),'The sign-in service did not load. Refresh this page or check your internet connection.',true);throw new Error('Supabase client library failed to load');}
+if(!window.supabase){$('loginButton').disabled=true;status($('loginStatus'),'Both sign-in library sources failed to load. Check your internet connection, then refresh.',true);throw new Error('Supabase client library failed to load from both CDNs');}
 const supabase=window.supabase.createClient(URL,KEY);
 let rows=[],kind='all';
-const $=id=>document.getElementById(id);
-function status(el,msg,error=false){el.textContent=msg;el.className='status'+(error?' error':'');el.style.display='block'}
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function fmt(v){if(v===null||v===undefined||v==='')return '—';if(Array.isArray(v))return v.map(x=>typeof x==='object'?JSON.stringify(x):x).join('\n');if(typeof v==='object')return JSON.stringify(v,null,2);return String(v)}
 async function checkAdmin(user){if(!user||String(user.email||'').toLowerCase()!==ADMIN_EMAIL){await supabase.auth.signOut();$('dashboard').style.display='none';$('login').style.display='block';status($('loginStatus'),'This email is not authorized for the Student Life Admin Dashboard.',true);return false}
