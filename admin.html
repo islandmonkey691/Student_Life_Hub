@@ -128,7 +128,7 @@ async function saveRecordWord(r,button){
    new Paragraph({text:'OFFICE OF STUDENT LIFE',alignment:AlignmentType.CENTER,spacing:{after:260}}),
    new Paragraph({text:kindLabel,heading:HeadingLevel.HEADING_2,spacing:{before:180,after:180}}),
    new Paragraph({children:[new TextRun({text:'Reference No.: ',bold:true}),new TextRun(String(r.reference_no||'—'))],spacing:{after:80}}),
-   new Paragraph({children:[new TextRun({text:'Submitted: ',bold:true}),new TextRun(r.submitted_at?new Date(r.submitted_at).toLocaleString():'—')}],spacing:{after:220}})
+   new Paragraph({children:[new TextRun({text:'Submitted: ',bold:true}),new TextRun(r.submitted_at?new Date(r.submitted_at).toLocaleString():'—')],spacing:{after:220}})
   ];
   for(const section of recordSections(r)){
    children.push(new Paragraph({text:section.title,heading:HeadingLevel.HEADING_3,border:{bottom:{color:'174B79',style:BorderStyle.SINGLE,size:8,space:4}},spacing:{before:220,after:120},keepNext:true}));
