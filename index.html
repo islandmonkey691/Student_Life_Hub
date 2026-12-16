@@ -71,7 +71,7 @@ async function loadRecognizedOrganizations(){
  const select=document.getElementById('recognizedOrganizationSelect');
  const hint=document.getElementById('recognizedOrganizationHint');
  try{
-  const url=SUPABASE_URL+'/rest/v1/organization_applications?select=organization_name,campus&status=eq.approved&order=organization_name.asc';
+  const url=SUPABASE_URL+'/rest/v1/recognized_organizations?select=organization_name,campus&order=organization_name.asc';
   const res=await fetch(url,{headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY}});
   if(!res.ok)throw new Error('The approved organization list is not publicly readable yet.');
   const records=await res.json();
